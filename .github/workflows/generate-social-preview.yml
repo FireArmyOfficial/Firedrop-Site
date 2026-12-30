@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "assets/firedrop-social-preview.svg"
+      - ".github/workflows/generate-social-preview.yml"
   workflow_dispatch:
 
 permissions:
@@ -26,14 +27,16 @@ jobs:
               output_height=630,
           )
           PY
+          test -s assets/firedrop-social-preview.png
+          file assets/firedrop-social-preview.png
       - name: Commit PNG
         run: |
-          if git diff --quiet -- assets/firedrop-social-preview.png; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f assets/firedrop-social-preview.png
+          if git diff --cached --quiet; then
             echo "PNG is already up to date."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/firedrop-social-preview.png
-          git commit -m "Generate PNG social preview"
+          git commit -m "Add PNG social preview for link cards"
           git push
