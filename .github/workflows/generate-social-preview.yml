@@ -1,0 +1,39 @@
+name: Generate social preview PNG
+
+on:
+  push:
+    paths:
+      - "assets/firedrop-social-preview.svg"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render PNG
+        run: |
+          python -m pip install --user cairosvg
+          python - <<'PY'
+          import cairosvg
+          cairosvg.svg2png(
+              url="assets/firedrop-social-preview.svg",
+              write_to="assets/firedrop-social-preview.png",
+              output_width=1200,
+              output_height=630,
+          )
+          PY
+      - name: Commit PNG
+        run: |
+          if git diff --quiet -- assets/firedrop-social-preview.png; then
+            echo "PNG is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/firedrop-social-preview.png
+          git commit -m "Generate PNG social preview"
+          git push
