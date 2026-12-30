@@ -16,34 +16,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download the official Firedrop banner
         run: |
-          mkdir -p assets
           curl -fL "https://raw.githubusercontent.com/FireArmyOfficial/Firedrop/main/assets/banner.svg" -o /tmp/firedrop-banner.svg
-      - name: Render banner to a 1200x630 PNG without changing its colors
+      - name: Render the complete banner without cropping or recoloring
         run: |
-          python -m pip install --user cairosvg pillow
+          python -m pip install --user cairosvg
           python - <<'PY'
           import cairosvg
-          from PIL import Image
           cairosvg.svg2png(
               url="/tmp/firedrop-banner.svg",
-              write_to="/tmp/firedrop-banner.png",
-              output_width=1200,
+              write_to="assets/firedrop-social-preview.png",
+              output_width=1618,
+              output_height=972,
           )
-          image = Image.open("/tmp/firedrop-banner.png").convert("RGBA")
-          target_w, target_h = 1200, 630
-          if image.width < target_w or image.height < target_h:
-              scale = max(target_w / image.width, target_h / image.height)
-              image = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
-          left = (image.width - target_w) // 2
-          top = (image.height - target_h) // 2
-          image = image.crop((left, top, left + target_w, top + target_h))
-          image.save("assets/firedrop-social-preview.png", format="PNG", optimize=True)
-          assert image.size == (1200, 630)
+          from PIL import Image
+          image = Image.open("assets/firedrop-social-preview.png")
+          assert image.size == (1618, 972), image.size
           PY
       - name: Commit PNG
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f assets/firedrop-social-preview.png
-          git commit -m "Use official Firedrop banner for social preview" || echo "No changes to commit"
+          git commit -m "Preserve full official banner in social preview" || echo "No changes to commit"
           git push
