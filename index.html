@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f1e9e1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#120a06">
 <meta name="description" content="Firedrop is a thoughtful home for the links you want to keep. Collect, organize and return to what matters.">
 <link rel="canonical" href="https://firearmyofficial.github.io/Firedrop-Site/"><link rel="icon" type="image/svg+xml" href="assets/firearmy-logo.svg">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Firedrop"><meta property="og:title" content="Firedrop — Keep what matters"><meta property="og:description" content="A thoughtful home for the links you want to keep."><meta property="og:url" content="https://firearmyofficial.github.io/Firedrop-Site/"><meta property="og:image" content="https://firearmyofficial.github.io/Firedrop-Site/assets/firedrop-social-preview.png"><meta property="og:image:alt" content="Firedrop — Keep what matters"><meta name="twitter:card" content="summary_large_image">
@@ -95,6 +95,30 @@ body{background:var(--paper);color:var(--ink)}
 @keyframes floatNote{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(-1deg)}}
 @keyframes fireBreath{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.85;transform:scale(1.08)}}
 @media(prefers-reduced-motion:reduce){.hero-art:after,.hero-art .orbit,.hero-art .floating-note,.spark-target{animation:none!important}}
+
+/* Final polish: softer type contrast and strict mobile viewport containment */
+:root{--ink:#e8d6ca;--ink2:#dfc4b2;--white:#e8d6ca;--muted:#b99f90;--soft:#907666}
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;overflow-x:clip}
+.container{min-width:0}
+.hero-grid>*,.story-grid>*,.game-wrap>*,.download-box>*,.section-head>*,.footer-main>*,.footer-links>*{min-width:0}
+img,svg,video,canvas{max-width:100%}
+h1,h2,h3,p,a,button,summary{overflow-wrap:anywhere}
+.hero h1,.section-head h2,.story-copy h2,.game-copy h2{color:var(--ink)}
+.product-window{color:#e8d6ca}
+.window-caption span,.saved-text small,.window-foot,.game-message,.game-best{color:#bda99b}
+.site-header{background:rgba(18,10,6,.94)}
+@media(max-width:700px){
+  .hero-art{width:100%;max-width:100%;overflow:hidden}
+  .floating-note{max-width:46%;overflow-wrap:anywhere}
+  .float-a{inset-inline-start:2px}
+  .float-b{inset-inline-end:2px}
+  .game-panel,.game-arena{min-width:0;max-width:100%}
+  .game-top{flex-wrap:wrap}
+  .game-stats{max-width:100%;flex-wrap:wrap}
+  .download-actions{min-width:0}
+  .footer-links{min-width:0;flex-wrap:wrap}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Firedrop","applicationCategory":"UtilitiesApplication","operatingSystem":"Android","description":"A thoughtful home for collecting, organizing and revisiting useful links.","url":"https://firearmyofficial.github.io/Firedrop-Site/","downloadUrl":"https://github.com/FireArmyOfficial/Firedrop/releases/latest","publisher":{"@type":"Organization","name":"FireArmyOfficial","url":"https://github.com/FireArmyOfficial"}}</script>
 </head>
